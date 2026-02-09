@@ -1,0 +1,44 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "starter-default-backend",
+  "main": "src/worker.py",
+  "compatibility_date": "2026-02-09",
+  "compatibility_flags": [
+    "python_workers",
+    "python_dedicated_snapshot"
+  ],
+  "vars": {
+    "APP_ENV": "production"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "starter-default-d1",
+      "database_id": "4edc3bd1-d75f-4627-8734-6c0234569976",
+      "migrations_dir": "../shared/db/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "APP_KV",
+      "id": "d6307d93422c48ceb65639a4f2b3d72d"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "starter-default-files"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "JOBS_QUEUE",
+        "queue": "starter-default-jobs"
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

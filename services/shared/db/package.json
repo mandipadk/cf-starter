@@ -1,0 +1,12 @@
+{
+  "name": "@starter/db",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "echo 'No build step for SQL migrations.'",
+    "lint": "echo 'No lint step for SQL migrations.'",
+    "typecheck": "echo 'No typecheck step for SQL migrations.'",
+    "test": "echo 'No tests for SQL migrations yet.'",
+    "format": "echo 'Format SQL files with your preferred SQL formatter.'"
+  }
+}

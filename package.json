@@ -1,0 +1,27 @@
+{
+  "name": "starter-default",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.6.3",
+  "scripts": {
+    "dev": "concurrently -k -n FRONTEND,BACKEND \"pnpm --filter @starter/frontend dev\" \"pnpm --filter @starter/backend dev\"",
+    "dev:edge": "concurrently -k -n FRONTEND,BACKEND \"pnpm --filter @starter/frontend preview\" \"pnpm --filter @starter/backend dev:edge\"",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "turbo run format",
+    "setup:local": "bash scripts/bootstrap-local.sh",
+    "db:new": "bash scripts/new-migration.sh",
+    "db:migrate:local": "pnpm --filter @starter/backend db:migrate:local",
+    "db:migrate:d1:local": "pnpm --filter @starter/backend db:migrate:d1:local",
+    "db:migrate:d1:remote": "pnpm --filter @starter/backend db:migrate:d1:remote",
+    "cf:bootstrap": "bash infra/cloudflare/bootstrap.sh",
+    "cf:whoami": "wrangler whoami"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "turbo": "^2.4.4",
+    "wrangler": "^4.63.0"
+  }
+}
